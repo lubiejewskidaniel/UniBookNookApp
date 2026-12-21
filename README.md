@@ -1,150 +1,103 @@
-# 📚 UniBookNook – University Bookstore Web Application
+# UniBookNook
 
-**UniBookNook** is a dynamic Java-based web application designed for managing a university-level bookstore platform. This project demonstrates practical application of Java EE technologies including Servlets, JSP, JDBC, MVC architecture, and SQL-based persistence.
+**University bookstore | Java full-stack engineering case study**
 
-🗓️ **Developed:** 2025  
-🛠️ **Tech Stack:** Java, JSP, Servlets, JDBC, SQLite, HTML, CSS, JavaScript
+Java 17 · Servlets · JSP · JDBC · SQLite · Maven
 
+UniBookNook is a university bookstore application developed in 2025 as an academic software engineering project. It brings catalogue discovery, shopping carts, checkout and administrative workflows into a server-rendered Java web application, with explicit separation between presentation, controllers, domain models and persistence.
 
-## 📌 Table of Contents
+## Product capabilities
 
-- [Project Overview](#-project-overview)
-- [Features](#-features)
-- [Project Structure](#-project-structure)
-- [Database Configuration](#️-database-configuration)
-- [Diagrams Included](#-diagrams-included)
-- [Testing](#-testing)
-- [Key Technologies](#-key-technologies)
-- [Future Improvements](#-future-improvements)
-- [Contact](#-contact)
+| Student experience | Administrative experience |
+| --- | --- |
+| Browse and search books and accessories | Dashboard and catalogue management |
+| Account login and personal dashboard | User management |
+| Shopping cart and checkout | Add or remove catalogue items |
+| Order history and order details | Review orders and user activity |
 
+## Architecture
 
----
+The application is organised around the Model–View–Controller (MVC) pattern. Servlet controllers coordinate requests, Java models represent application data, JSP views render the interface, and DAOs encapsulate database interactions through JDBC.
 
-## 🌟 Project Overview
+```mermaid
+flowchart LR
+    U[Student or administrator] --> C[Servlet controllers]
+    C --> V[JSP views]
+    C --> M[Java domain models]
+    C --> D[Data access objects]
+    D --> DB[(SQLite database)]
+    M --> V
+    V --> U
+```
 
-The UniBookNook platform allows students and administrators to interact with an online bookstore system. Students can browse and purchase books and accessories, while admins can manage inventory, users, and orders.
+### Engineering decisions
 
-This full-stack solution was designed from the ground up as part of an academic project and showcases solid backend integration with a modular, extensible frontend.
+| Concern | Approach |
+| --- | --- |
+| Application logic | Java 17 and Servlet controllers |
+| Presentation | JSP, HTML, CSS and JavaScript |
+| Persistence | JDBC and SQLite |
+| Build and packaging | Maven and WAR packaging |
+| Testing tooling | JUnit Jupiter, Mockito and Maven Surefire |
 
----
+## Source organisation
 
-## 🚀 Features
+```text
+UniBookNookApp/
+├── BookNook/
+│   ├── pom.xml
+│   └── src/
+│       ├── main/
+│       │   ├── java/
+│       │   │   ├── controller/
+│       │   │   ├── DAO/
+│       │   │   └── model/
+│       │   ├── resources/
+│       │   └── webapp/
+│       └── test/java/test/
+├── Diagrams/
+└── README.md
+```
 
-### 👤 Student Features
-- User registration & login
-- Book and accessory browsing
-- Shopping cart functionality
-- Order checkout with summary
-- Order history view
+Representative controllers include `HomeServlet`, `SearchBookServlet`, `CartServlet`, `CheckoutServlet`, `AdminDashboardServlet` and `AdminOrdersServlet`. They reflect distinct application responsibilities rather than concentrating all interactions in one controller.
 
-### 🔐 Admin Features
-- Dashboard with quick stats
-- Add/edit/delete books & accessories
-- View/delete users
-- View all orders and user order history
-- Search functionality
+## Design artefacts
 
----
+The repository includes the original modelling work alongside the implementation:
 
-## 🗂️ Project Structure
+- [Use case diagrams](Diagrams/Use%20Case%20Diagrams) — functional scope and actor interactions.
+- [Robustness diagrams](Diagrams/Robustness%20Diagrams) — conceptual boundaries and responsibilities.
+- [Sequence diagrams](Diagrams/Sequence%20Diagrams) — interactions across application components.
+
+## Local development
+
+Prerequisites: JDK 17, Maven and a compatible Servlet container. The original project used NetBeans and Apache Tomcat. Review the declared Jakarta EE and legacy Javax Servlet/JSTL dependencies in the POM when selecting a compatible runtime.
 
 ```bash
-BookNook/
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   ├── controller/         # Servlets for user/admin flow
-│   │   │   ├── DAO/                # Data access objects for database logic
-│   │   │   └── model/              # POJOs representing business objects
-│   │   ├── resources/
-│   │   │   ├── config.properties   # DB config
-│   │   │   └── databases/booknook.db  # SQLite DB (manual path setting required)
-│   │   └── webapp/
-│   │       ├── css/               # Stylesheets
-│   │       ├── js/                # Client-side JavaScript
-│   │       ├── images/           # Book & accessory images
-│   │       └── WEB-INF/views/     # JSP pages for UI
-├── pom.xml                        # Maven dependencies
-└── README.md                      # This documentation
+cd BookNook
+mvn test
+mvn package
 ```
 
----
+The Maven configuration defines WAR packaging. Deploy the resulting artefact to the configured compatible container after reviewing the local database configuration.
 
-## ⚠️ Database Configuration
+**Database configuration:** the original implementation requires a machine-specific absolute path to the SQLite database. Review the database configuration and JDBC DAO before launch, use a sanitised local database and avoid real personal data. Portable path resolution remains a development opportunity.
 
-> **Important Note:**  
-Due to an unresolved issue with relative path handling in some IDE environments (e.g., NetBeans), this project currently uses an **absolute path** to access the database.
+## Verification and limitations
 
-🛠 To run the application:
-- Open the project in your IDE (NetBeans recommended)
-- Navigate to `JdbcDAO.java` or `config.properties`
-- Replace the path to:
-  ```
-  BookNook/src/main/resources/databases/booknook.db
-  ```
-  with the full **absolute path** on your machine.
+The project includes Java test classes under `BookNook/src/test/java/test/` and declares JUnit and Mockito dependencies. Test execution and application deployment have not been revalidated for this documentation update.
 
-✅ Example (Windows):
-```java
-String dbPath = "C:/Users/YourName/Documents/UniBookNookApp-main/BookNook/src/main/resources/databases/booknook.db";
-```
+The application is an academic prototype, not an audited production ecommerce platform. No live payment gateway or production security certification is claimed.
 
----
+Further engineering work would focus on:
 
-## 📷 Diagrams Included
+- Portable database configuration and dependency/runtime compatibility.
+- Expanded test coverage, input validation, authorisation and error handling.
+- Data sanitisation and exclusion of sensitive local database files from version control.
+- Accessible interface improvements and more robust checkout workflows.
 
-📁 `Diagrams/` contains:
-- Use Case Diagrams
-- Sequence Diagrams
-- Robustness Diagrams
+## Author
 
-These visually document functional flows like login, book search, and admin management.
+**Daniel Lubiejewski** — Software engineering portfolio
 
----
-
-## 🧪 Testing
-
-Basic unit testing classes are located under:
-
-```bash
-src/test/java/test/
-├── DAOTest.java
-├── HomeServletTest.java
-└── JDBCTest.java
-```
-
----
-
-## 📌 Key Technologies
-
-| Layer            | Technology                        |
-|------------------|------------------------------------|
-| Backend Logic     | Java, Servlets, DAO Pattern       |
-| Frontend View     | JSP, HTML, CSS, JavaScript        |
-| Data Persistence  | JDBC, SQLite                      |
-| Build Tool        | Maven                             |
-| Architecture      | MVC (Model-View-Controller)       |
-| Deployment        | Apache Tomcat / NetBeans          |
-
----
-
-## 🧭 Future Improvements
-
-- Implement dynamic DB path resolution via ServletContext
-- Integrate email confirmation or order notification
-- Add user registration validation feedback
-- Refactor styles to use a CSS framework (e.g., Bootstrap)
-
----
-
-## 📬 Contact
-
-Feel free to reach out if you're hiring or want to collaborate:
-
-📧 **LubiejewskiDaniel@gmail.com**  
-🔗 [GitHub Profile](https://github.com/lubiejewskidaniel)
-
----
-
-Thank you for exploring this project! 🚀
+[GitHub profile](https://github.com/lubiejewskidaniel) · [Code Consulting Studio](https://codeconsultingstudio.com/)
