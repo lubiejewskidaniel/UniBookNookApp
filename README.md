@@ -19,16 +19,7 @@ UniBookNook is a university bookstore application developed in 2025 as an academ
 
 The application is organised around the Model–View–Controller (MVC) pattern. Servlet controllers coordinate requests, Java models represent application data, JSP views render the interface, and DAOs encapsulate database interactions through JDBC.
 
-```mermaid
-flowchart LR
-    U[Student or administrator] --> C[Servlet controllers]
-    C --> V[JSP views]
-    C --> M[Java domain models]
-    C --> D[Data access objects]
-    D --> DB[(SQLite database)]
-    M --> V
-    V --> U
-```
+![System architecture diagram — UniBookNookApp](architecture.svg)
 
 ### Engineering decisions
 
